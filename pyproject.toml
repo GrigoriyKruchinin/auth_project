@@ -1,0 +1,36 @@
+[project]
+name = "auth-project"
+version = "0.1.0"
+description = "Auth project"
+readme = "README.md"
+requires-python = ">=3.12"
+
+dependencies = [
+    "alembic>=1.16.4",
+    "asyncpg>=0.30.0",
+    "fastapi>=0.116.1",
+    "passlib[bcrypt]>=1.7.4",
+    "pydantic-settings>=2.10.1",
+    "pydantic[email]>=2.11.7",
+    "python-dotenv>=1.1.1",
+    "python-jose>=3.5.0",
+    "python-multipart>=0.0.20",
+    "sqlalchemy[asyncio]>=2.0.43",
+    "uvicorn[standard]>=0.35.0",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.3.0",
+    "ruff>=0.12.8",
+]
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.ruff]
+exclude = [
+    "app/db/migrations",
+    "__pycache__",
+    ".venv",
+]
